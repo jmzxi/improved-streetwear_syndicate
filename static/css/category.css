@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Variables consistent with main.css */
+    --primary-bg-color: #1a1a1a;
+    --secondary-bg-color: #2c2c2c;
+    --sidebar-bg-color: #121212;
+    --accent-color: #ff6b6b; /* Red/Pink */
+    --success-color: #4CAF50;
+    --danger-color: #e74c3c;
+    --text-dark-color: #f0f0f0;
+    --text-light-color: #b0b0b0;
+    --sidebar-text-color: #e0e0e0;
+    --hover-color: #333;
+    --border-color: #444;
+    --shadow-color: rgba(0, 0, 0, 0.6);
+    --border-radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--primary-bg-color);
+    color: var(--text-dark-color);
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Sidebar Navigation - Toggle Button */
+.toggle {
+  position: fixed;
+  top: 20px;
+  left: 5px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.common {
+    width: 20px; 
+    height: 2px;
+    background-color: var(--text-dark-color);
+    margin: 4px 0;
+    transition: all 0.5s ease-in-out;
+    width: 25px;
+}
+
+.toggle.sidebar-open .top_line {
+    transform: translateY(10px) rotate(45deg);
+}
+
+.toggle.sidebar-open .middle_line {
+    transform: translateX(20px);
+    opacity: 0;
+}
+
+.toggle.sidebar-open .bottom_line {
+    transform: translateY(-10px) rotate(-45deg);
+}
+
+/* Sidebar Slide */
+.slide {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    height: 100%;
+    width: 250px;
+    background-color: var(--sidebar-bg-color);
+    padding: 30px 20px;
+    box-shadow: 2px 0 10px var(--shadow-color);
+    transition: left 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    z-index: 999;
+}
+
+/* Sidebar Slide Open State */
+.slide.sidebar-open { 
+    left: 0;
+}
+
+.logo-text {
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.slide ul { list-style: none; }
+.slide li { margin-bottom: 12px; }
+
+.slide li a {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  color: var(--sidebar-text-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+.slide li a:hover {
+  background-color: var(--hover-color);
+  color: var(--text-dark-color);
+  transform: translateX(8px);
+}
+
+.slide li a i {
+  margin-right: 12px;
+  font-size: 1.1rem;
+  color: var(--accent-color);
+}
+
+/* Main Content Layout */
+.container {
+    flex-grow: 1;
+    margin:50px 50px 0 50px;
+    
+    padding: 2rem;
+    transition: margin-left 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Container Shift Open State */
+.container.sidebar-open { 
+   margin-left: 250px; 
+}
+
+.main { 
+    max-width: 1200px; 
+    margin: auto;
+}
+
+.section {
+    background-color: var(--secondary-bg-color);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+h1 {
+  font-size: 2.5em;
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+p { 
+    margin-bottom: 1.5rem; 
+    color: var(--text-light-color);
+}
+
+/* Table Styling */
+.content-table {
+    overflow: auto;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.table-header h2 { 
+  font-size: 1.5rem; 
+  color: var(--text-dark-color); 
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+thead th {
+    background-color: var(--hover-color);
+    color: var(--accent-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+tr:hover { 
+   background-color: var(--hover-color); 
+}
+
+.category-image {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 0 5px rgba(255, 107, 107, 0.5);
+}
+
+/* Buttons for Table Actions */
+.action-buttons a, .action-buttons button, .add-button-label {
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+
+.add-button-label {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-button-label:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.6);
+}
+
+.edit-button {
+    background-color: #3b82f6; /* Blue */
+    color: #fff;
+    margin-right: 0.5rem;
+}
+
+.edit-button:hover { background-color: #2563eb; }
+
+.delete-button {
+    background-color: var(--danger-color);
+    color: #fff;
+}
+
+.delete-button:hover { background-color: #c0392b; }
+
+/* Add/Edit Form Overlay (Modal) */
+.form-overlay-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.3s, opacity 0.3s;
+    z-index: 1100;
+}
+
+.form-overlay-wrapper.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.form-container {
+    background-color: var(--secondary-bg-color);
+    padding: 2.5rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 20px var(--shadow-color);
+    animation: fadeInScale 0.4s ease-out;
+}
+
+.form-container h3 {
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+form label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark-color);
+}
+
+form input[type="text"],
+/* Target the file input visually */
+form input[type="file"] { 
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-bg-color);
+    color: var(--text-dark-color);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+form input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+
+/* Form Action Buttons (Submit/Cancel) - Final Corrected Styles */
+.form-actions {
+    display: flex;
+    justify-content: flex-end; 
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.submit-button,
+.cancel-button {
+    flex: 0 1 auto;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 4px; /* Modern, small radius */
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+.submit-button {
+    background-color: var(--accent-color); /* Red/Pink */
+    color: var(--primary-bg-color); /* Dark text on bright background */
+}
+
+.submit-button:hover {
+    background-color: #ff8e8e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 107, 107, 0.4);
+}
+
+.cancel-button {
+    background-color: var(--text-light-color); /* Subtle Gray */
+    color: var(--primary-bg-color); /* Dark text for contrast */
+}
+
+.cancel-button:hover {
+    background-color: #c0c0c0; 
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Animations */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .toggle { top: 15px; left: 15px; }
+    .slide { width: 200px; }
+    .container.sidebar-open { margin-left: 200px; }
+    h1 { font-size: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+    table, thead, tbody, th, td, tr { display: block; }
+    thead tr { position: absolute; top: -9999px; left: -9999px; }
+    tr { margin-bottom: 1rem; background-color: var(--secondary-bg-color); border-radius: 8px; border: 1px solid var(--border-color); }
+    td { border: none; position: relative; padding-left: 50%; text-align: right; min-height: 40px; }
+    td:before { content: attr(data-label); position: absolute; left: 10px; width: 45%; padding-right: 10px; white-space: nowrap; text-align: left; font-weight: 600; color: var(--accent-color); }
+    td:first-of-type { border-top-left-radius: 8px; border-top-right-radius: 8px; }
+    td:last-of-type { border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
+    .action-buttons { text-align: center; padding-left: 0; }
+    
+    /* Mobile Form Actions */
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+    }
+    .submit-button, .cancel-button {
+        flex: 1; /* Make them full width on mobile stack */
+    }
+}

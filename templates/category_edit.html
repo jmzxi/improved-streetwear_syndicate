@@ -1,0 +1,23 @@
+<form action="{{ url_for('category_edit', id=category.category_id) }}" method="post" enctype="multipart/form-data">
+    <label for="category_name">Category Name:</label>
+    <input type="text" id="category_name" name="category_name" value="{{ category.category_name }}" required>
+
+    <label for="description">Description:</label>
+    <textarea id="description" name="description">{{ category.description }}</textarea>
+
+    <!-- Show current image -->
+    {% if category.category_image %}
+        <p>Current Image:</p>
+        <img src="{{ url_for('static', filename='images/categories/' + category.category_image) }}"
+             alt="{{ category.category_name }}" style="width:120px; border-radius:8px; margin-bottom:15px;">
+    {% endif %}
+
+    <!-- Upload new image -->
+    <label for="category_image">Change Image:</label>
+    <input type="file" id="category_image" name="category_image" accept="image/*">
+
+    <div class="button-group">
+        <button type="submit">Update Category</button>
+        <a href="{{ url_for('category') }}" class="cancel-button">Cancel</a>
+    </div>
+</form>

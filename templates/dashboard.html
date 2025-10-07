@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Streetwear Syndicate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="{{ url_for('static', filename='images/Streetwear Logo.jpg') }}" type="image/jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Sidebar toggle -->
+   <input type="checkbox" id="nav-toggle">
+    <label for="nav-toggle" class="toggle">
+        <span class="top_line common"></span>
+        <span class="middle_line common"></span>
+        <span class="bottom_line common"></span>
+    </label>
+    
+    <div class="slide">
+      <h1 class="logo-text">Streetwear Syndicate</h1>
+      <ul>
+        <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-bar"></i>Dashboard</a></li>
+        <li><a href="{{ url_for('user_management') }}"><i class="fas fa-users"></i>User Management</a></li>
+        <li><a href="{{ url_for('products') }}"><i class="fas fa-box"></i>Products</a></li>
+        <li><a href="{{ url_for('category') }}"><i class="fas fa-list-alt"></i>Categories</a></li>
+        <li><a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
+      </ul>  
+    </div>
+  
+
+  <!-- Main content -->
+  <div class="main-content-wrapper">
+    <header class="main-header">
+      <div class="header-left">
+        <h1>Welcome, {{ session['username'] }}!</h1>
+        <p class="header-subtitle">This is your dashboard overview.</p>
+      </div>
+
+      <!-- Since wala pa naman to takpan ko muna-->
+      <!--
+      <form action="{{ url_for('search') }}" method="get" class="search-form">
+        <input type="search" name="q" placeholder="Search...">
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </form>
+    -->
+    </header>
+
+    <main class="main">
+      <section id="dashboard" class="section active">
+        <div class="dashboard-cards">
+
+          <!-- Online Users -->
+          <div class="card"><a href="#">
+            <div class="card-icon"><i class="fas fa-users"></i></div>
+            <p>Online Users</p>
+            <h2>{{ online_users }}</h2></a>
+          </div>
+
+          <!-- Total Products -->
+          <a href="{{ url_for('products') }}" class="card-link">
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-box"></i></div>
+              <p>Products</p>
+              <h2>{{ prod_count }}</h2>
+            </div>
+          </a>
+
+          <!-- Orders -->
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+            <p>Total Orders</p>
+            <h2>{{ order_count }}</h2>
+          </div>
+
+          
+          <!-- Alerts -->
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-bell"></i></div>
+            <p>Alerts</p>
+            <h2>{{ alerts }}</h2>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #121212;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #ff6b6b;
+    margin-bottom: 20px;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1e1e1e;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+}
+
+.category {
+    border-top: 4px solid #4db8ff;
+}
+
+.product {
+    border-top: 4px solid #ff6b6b;
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+}
+
+.card p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+    color: #ccc;
+}

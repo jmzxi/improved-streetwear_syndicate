@@ -1,0 +1,142 @@
+/* reset_password.css */
+
+/* Overall body */
+.auth-body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+  color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Container box */
+.auth-container {
+  background: #1e1e1e;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: fadeInUp 0.6s ease;
+}
+
+/* Title + subtitle */
+.auth-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.auth-subtitle {
+  font-size: 0.95rem;
+  color: #aaaaaa;
+  margin-bottom: 25px;
+}
+
+/* Flash messages */
+.flash-messages {
+  margin-bottom: 20px;
+}
+
+.alert {
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.alert-success {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+}
+
+.alert-danger {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+}
+
+.alert-warning {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+}
+
+/* Input fields */
+.input-group {
+  display: flex;
+  align-items: center;
+  background: #2c2c2c;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  padding: 12px;
+  transition: border 0.3s ease;
+}
+
+.input-group i {
+  margin-right: 10px;
+  color: #888;
+}
+
+.input-group input {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #fff;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.input-group:focus-within {
+  border: 1px solid #ff6b6b;
+}
+
+/* Button */
+.btn-primary {
+  background: #ff6b6b;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #e65b5b;
+  transform: translateY(-2px);
+}
+
+/* Footer link */
+.auth-footer {
+  margin-top: 20px;
+}
+
+.auth-footer a {
+  color: #ff6b6b;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.auth-footer a:hover {
+  color: #ff8787;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

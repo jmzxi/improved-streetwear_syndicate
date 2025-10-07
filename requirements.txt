@@ -1,0 +1,28 @@
+#listahan ng mga kailangan sa laptop o pc mo para mapagana yung code. ilalagay ko rin dito yung steps para mapagana yung website
+
+# i-run mo to sa terminal or cmd para isahang beses ka lang mag i-install, hindi na paisa isa.
+#Kailangan pala nasa project folder. sample syntax ng pag run sa terminal or cmd       cd C:\Users\user\Downloads\Streetwear Syndicate
+#pip install -r requirements.txt
+
+
+#Dependencies to install. Must have this first.
+
+# Flask web framework
+Flask==3.0.3  
+
+# MySQL database connector
+mysql-connector-python==9.0.0
+
+# Werkzeug for password hashing
+Werkzeug==3.0.4
+
+#for email sending functionality
+pip install Flask-Mail
+
+
+
+
+#para mapa run mo ganto sample syntax, i type mo or copy/paste mo sa terminal/cmd. 
+#i copy mo yung filepath a file manager, search mo na lang kung di mo alam kung pano yang pag paste.
+#cd C:\Users\user\Downloads\Streetwear Syndicate                    ito yung sample syntax
+
